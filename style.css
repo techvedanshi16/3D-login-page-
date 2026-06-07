@@ -1,0 +1,187 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #0f0c20;
+    overflow: hidden;
+    position: relative;
+}
+
+/* --- Animated Background --- */
+.background-animation {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+.bubble {
+    position: absolute;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #ff007f, #7f00ff);
+    filter: blur(30px);
+    opacity: 0.5;
+    animation: float Around 20s infinite alternate ease-in-out;
+}
+
+.bubble:nth-child(1) { width: 300px; height: 300px; top: -10%; left: -10%; animation-delay: 0s; }
+.bubble:nth-child(2) { width: 400px; height: 400px; bottom: -10%; right: -10%; background: linear-gradient(45deg, #00f2fe, #4facfe); animation-delay: 2s; }
+.bubble:nth-child(3) { width: 200px; height: 200px; top: 70%; left: 10%; background: linear-gradient(45deg, #00ff87, #60efff); animation-delay: 4s; }
+.bubble:nth-child(4) { width: 250px; height: 250px; top: 20%; right: 20%; animation-delay: 1s; }
+
+@keyframes floatAround {
+    0% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(50px) scale(1.2) rotate(45deg); }
+    100% { transform: translateY(-30px) scale(0.9) rotate(-45deg); }
+}
+
+/* --- Glassmorphic Login Card --- */
+.login-container {
+    position: relative;
+    z-index: 2;
+    width: 400px;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    color: #fff;
+}
+
+.login-form h2 {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+.login-form p {
+    font-size: 0.9rem;
+    color: #aaa;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* --- Animated Input Groups --- */
+.input-group {
+    position: relative;
+    margin-bottom: 25px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    transition: 0.3s;
+}
+
+.input-group i {
+    position: absolute;
+    left: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #aaa;
+    transition: 0.3s;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px 10px 10px 35px;
+    background: none;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-size: 1rem;
+}
+
+.input-group label {
+    position: absolute;
+    left: 35px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #aaa;
+    pointer-events: none;
+    transition: 0.3s ease;
+}
+
+/* Input Animation: Focus & Active states */
+.input-group input:focus ~ label,
+.input-group input:not(:placeholder-shown) ~ label {
+    top: -5px;
+    left: 5px;
+    font-size: 0.8rem;
+    color: #00f2fe;
+}
+
+.input-group input:focus ~ i,
+.input-group input:not(:placeholder-shown) ~ i {
+    color: #00f2fe;
+}
+
+.input-group:focus-within {
+    border-bottom-color: #00f2fe;
+}
+
+/* --- Form Actions & Button --- */
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    margin-bottom: 25px;
+    color: #aaa;
+}
+
+.form-actions a {
+    color: #00f2fe;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.form-actions a:hover {
+    text-shadow: 0 0 10px #00f2fe;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(45deg, #00f2fe, #4facfe);
+    border: none;
+    border-radius: 25px;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4);
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 242, 254, 0.6);
+}
+
+.signup-link {
+    text-align: center;
+    font-size: 0.85rem;
+    margin-top: 25px;
+    color: #aaa;
+}
+
+.signup-link a {
+    color: #ff007f;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.signup-link a:hover {
+    text-shadow: 0 0 10px #ff007f;
+}
